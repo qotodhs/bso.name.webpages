@@ -41,6 +41,74 @@ addHVACPracticalExam({
       ]
     },
     {
+      no: 7,
+      points: 4,
+      title: "취출구 전면적 — 자유면적비",
+      theory: [{ topic: "취출구", title: "덕트 설계와 취출구" }],
+      body: "댐퍼가 있는 취출구에서의 풍량이 $10\\ \\mathrm{m^3/min}$ 이고 속도가 $2\\ \\mathrm{m/s}$ 라고 한다. 자유면적비가 0.5 일 때 전면적($\\mathrm{m^2}$)을 구하여라.",
+      parts: [
+        {
+          label: "",
+          text: "전면적($\\mathrm{m^2}$)",
+          input: { type: "number", unit: "m²" },
+          solution: {
+            steps: [
+              "취출구는 격자·루버가 개구의 일부를 막으므로, 바람이 실제로 지나는 면적은 전면적에 자유면적비를 곱한 값이다. 따라서 풍량은 $Q = A_f \\times R \\times v$ 이고, 묻는 것이 전면적이므로 자유면적비로 나눈다.",
+              "$$A_f = \\frac{Q}{R \\times v}$$",
+              "풍량 $10\\ \\mathrm{m^3/min}$ 을 초당으로 바꿔 넣는다.",
+              "$$A_f = \\frac{10}{2 \\times 0.5 \\times 60} = 0.166 \\simeq 0.17\\ \\mathrm{m^2}$$"
+            ],
+            answer: "$A_f = 0.17\\ \\mathrm{m^2}$",
+            check: { value: 0.17, tol: 0.01 }
+          },
+          grading: [
+            { label: "$Q = A_f \\times R \\times v$ 관계를 세우고 전면적으로 정리한다", score: 2 },
+            { label: "$10\\ \\mathrm{m^3/min}$ 을 60 으로 나눠 초당 풍량으로 환산한다", score: 1 },
+            { label: "$A_f = 0.17\\ \\mathrm{m^2}$", score: 1 }
+          ]
+        }
+      ],
+      explanation: "취출구는 격자·루버가 개구를 일부 막으므로 바람이 실제로 지나는 면적은 전면적보다 작습니다. 그 비율이 자유면적비라 $Q = A_f \\times R \\times v$ 이고, 묻는 것이 전면적이므로 자유면적비로 나눕니다. 함정은 둘입니다 — $\\mathrm{m^3/min}$ 을 60 으로 나누지 않으면 10 배인 $1.67\\ \\mathrm{m^2}$ 가 나오고, 자유면적비를 나누는 대신 곱하면 $0.042\\ \\mathrm{m^2}$ 로 정답의 1/4 이 됩니다. 유효면적 $0.083\\ \\mathrm{m^2}$ 과 전면적 $0.17\\ \\mathrm{m^2}$ 중 무엇을 묻는지 먼저 확인하세요."
+    },
+    {
+      no: 12,
+      points: 4,
+      title: "환기와 인체 발열에 의한 총 냉각부하",
+      theory: [{ topic: "부하계산", title: "냉난방 부하계산" }],
+      body: "$60\\ \\mathrm{m^3}$ 사무실 실내 공간에 재실인원 10명이 있다. 실내 온·습도 $26\\ {}^\\circ\\mathrm{C}$, $0.0126\\ \\mathrm{kg/kg'}$, 외기 온·습도 $35\\ {}^\\circ\\mathrm{C}$, $0.0262\\ \\mathrm{kg/kg'}$ 일 때 환기와 인체 발열에 의한 총 냉각부하(kW)를 구하시오.",
+      conditions: [
+        "공기의 밀도 $1.2\\ \\mathrm{kg/m^3}$, 공기의 비열 $1.01\\ \\mathrm{kJ/kg\\cdot{}^\\circ\\mathrm{C}}$",
+        "물 증발잠열 $2501\\ \\mathrm{kJ/kg}$",
+        "인체 1인당 현열 $0.057\\ \\mathrm{kW}$, 잠열 $0.061\\ \\mathrm{kW}$",
+        "환기횟수 $0.5$ 회/h"
+      ],
+      parts: [
+        {
+          label: "",
+          text: "총 냉각부하(kW)",
+          input: { type: "number", unit: "kW" },
+          solution: {
+            steps: [
+              "환기량은 환기횟수 × 실 체적이다 — $\\dot{V} = 0.5 \\times 60 = 30\\ \\mathrm{m^3/h}$. 답이 kW 이므로 시간당 값을 3600 으로 나눈다.",
+              "$$q_{IS} = \\frac{\\rho \\dot{V} C_p \\Delta t}{3600} = \\frac{1.2 \\times 30 \\times 1.01 \\times (35-26)}{3600} = 0.0909\\ \\mathrm{kW}$$",
+              "$$q_{IL} = \\frac{2501\\, \\rho \\dot{V} \\Delta x}{3600} = \\frac{2501 \\times 1.2 \\times 30 \\times (0.0262-0.0126)}{3600} = 0.3401\\ \\mathrm{kW}$$",
+              "인체는 1인당 값이 조건으로 주어졌으므로 인원수만 곱한다 — $q_{HS} = 10 \\times 0.057 = 0.57\\ \\mathrm{kW}$, $q_{HL} = 10 \\times 0.061 = 0.61\\ \\mathrm{kW}$.",
+              "$$q = 0.0909 + 0.3401 + 0.57 + 0.61 = 1.611\\ \\mathrm{kW}$$"
+            ],
+            answer: "$q = 1.611\\ \\mathrm{kW}$",
+            check: { value: 1.611, tol: 0.01 }
+          },
+          grading: [
+            { label: "환기량 $\\dot{V} = nV = 30\\ \\mathrm{m^3/h}$ 로 환기 현열 $0.0909\\ \\mathrm{kW}$", score: 1 },
+            { label: "증발잠열 2501 을 곱해 환기 잠열 $0.3401\\ \\mathrm{kW}$", score: 1 },
+            { label: "인체 현열 $0.57\\ \\mathrm{kW}$, 잠열 $0.61\\ \\mathrm{kW}$ (1인당 값 × 10명)", score: 1 },
+            { label: "네 몫을 모두 합해 $1.611\\ \\mathrm{kW}$", score: 1 }
+          ]
+        }
+      ],
+      explanation: "네 몫을 빠뜨리지 않고 더하는 것이 이 문항의 전부입니다 — 환기 현열·잠열, 인체 현열·잠열. 함정은 단위입니다. 환기량이 $0.5 \\times 60 = 30\\ \\mathrm{m^3/h}$ 로 시간당 값이라 kW 로 답하려면 3600 으로 나눠야 하고, 나누지 않으면 327 처럼 터무니없는 값이 나옵니다. 인체는 1인당 kW 가 주어졌으니 공기 열량 식을 쓰지 말고 인원수만 곱합니다. 잠열을 빼고 현열만 더하면 $0.661\\ \\mathrm{kW}$ 가 되어 절반을 잃습니다."
+    },
+    {
       no: 14,
       points: 6,
       title: "동 도금(동 부착) 현상",
