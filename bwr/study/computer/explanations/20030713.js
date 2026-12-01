@@ -89,5 +89,12 @@ window.addBWRExplanations({
     "criterion": "IP 통신을 위한 주소 설정인지, 장치의 MAC 주소나 서비스·컴퓨터 식별 설정인지 구분합니다.",
     "trap": "MAC 주소를 IPv4 속성에서 입력하는 주소로 혼동하지 않습니다. MAC은 별도 기능으로 변경될 수 있으므로 절대 변경 불가라고 외우지 않습니다. WINS는 구형 NetBIOS 이름 확인용이며 일반적인 인터넷 연결의 필수 설정이 아닙니다.",
     "reviewedAt": "2026-10-29"
+  },
+  "past-20030713-27": {
+    "conceptId": "worksheet-tab-shortcuts",
+    "explanation": "② Ctrl을 누른 채 시트 탭을 원하는 위치로 끌어다 놓으면 시트가 복사됩니다. ① Shift는 연속 탭 선택에 쓰이며 ③ Alt와 ④ Tab도 복사에 쓰는 보조 키가 아닙니다.",
+    "criterion": "삽입·전환·복사·여러 시트 선택 중 어떤 작업인지 확인합니다.",
+    "trap": "Ctrl을 누른 채 탭을 끌면 시트를 복사하고, 탭을 클릭하면 시트를 선택합니다.",
+    "reviewedAt": "2026-11-16"
   }
 });
