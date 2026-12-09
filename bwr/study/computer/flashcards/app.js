@@ -89,6 +89,8 @@
     $("answers").replaceChildren();
     $("instantResult").hidden = true;
     $("explanationFigures").replaceChildren();
+    $("spreadsheetPractice").hidden = true;
+    $("spreadsheetPractice").replaceChildren();
     $("noteEditor").hidden = true;
     $("userExplanation").value = notes[item.id] || "";
     $("noteStatus").textContent = "";
@@ -135,6 +137,10 @@
     $("explanation").textContent = detailed?.explanation || item.e;
     $("explanationFigures").innerHTML = window.BWR_EXPLANATION_FIGURES_HTML(detailed);
     $("instantResult").hidden = false;
+    if (item.subject === "spreadsheet") {
+      window.BWR_PRACTICE_SHEET.mount($("spreadsheetPractice"), item);
+      $("spreadsheetPractice").hidden = false;
+    }
     $("noteEditor").hidden = false;
     $("nextQuestion").disabled = false;
     $("nextQuestion").focus();

@@ -30,20 +30,20 @@ const server=http.createServer((req,res)=>{
       await page.locator('#nextQuestion').click();
     }
     assert.equal(await page.locator('#resultScore').textContent(),'2 / 4');
-    assert.equal(await page.locator('#reviewList details').count(),2);
+    assert.equal(await page.locator('#reviewList > details').count(),2);
     assert((await page.locator('#reviewSummary').textContent()).includes('미응답 1'));
     assert.equal(await page.locator('#reviewList .review-chosen').count(),1);
     assert.equal(await page.locator('#reviewList .review-correct').count(),2);
     assert((await page.locator('#reviewList').textContent()).includes('상세 해설'));
-    await page.locator('#reviewFilter').selectOption('unanswered');assert.equal(await page.locator('#reviewList details').count(),1);
-    await page.locator('#reviewFilter').selectOption('all');assert.equal(await page.locator('#reviewList details').count(),4);
+    await page.locator('#reviewFilter').selectOption('unanswered');assert.equal(await page.locator('#reviewList > details').count(),1);
+    await page.locator('#reviewFilter').selectOption('all');assert.equal(await page.locator('#reviewList > details').count(),4);
     await page.screenshot({path:path.join(output,'desktop.png'),fullPage:true});
     await page.setViewportSize({width:390,height:844});
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     await page.screenshot({path:path.join(output,'mobile.png'),fullPage:true});
     await page.reload();await page.locator('#restoreMock').click();
     assert.equal(await page.locator('#resultScore').textContent(),'2 / 4');
-    assert.equal(await page.locator('#reviewList details').count(),2);
+    assert.equal(await page.locator('#reviewList > details').count(),2);
     await page.locator('#retryWrong').click();
     for(let i=0;i<2;i++){
       const title=await page.locator('#questionTitle').textContent();
@@ -55,16 +55,16 @@ const server=http.createServer((req,res)=>{
     assert.equal(await page.locator('#reviewFilter').inputValue(),'all');
     assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('bwr-computer-wrong-v1'))),['past-20010318-06']);
     await page.locator('#changeMock').click();await page.locator('#startMock').click();await page.locator('#finishMock').click();
-    assert.equal(await page.locator('#resultScore').textContent(),'0 / 4');assert.equal(await page.locator('#reviewList details').count(),4);
+    assert.equal(await page.locator('#resultScore').textContent(),'0 / 4');assert.equal(await page.locator('#reviewList > details').count(),4);
     // Storage failure cannot prevent grading or inspection.
     await page.locator('#changeMock').click();await page.evaluate(()=>{Storage.prototype.setItem=function(){throw new Error('blocked');};});
     await page.locator('#startMock').click();await page.locator('#finishMock').click();
     assert((await page.locator('#resultStorageStatus').textContent()).includes('저장이 제한'));
-    assert.equal(await page.locator('#reviewList details').count(),4);
+    assert.equal(await page.locator('#reviewList > details').count(),4);
     await page.reload();await page.evaluate(()=>localStorage.setItem('bwr-computer-last-mock-v1','{bad json'));await page.reload();
     assert(await page.locator('#restoreMock').isHidden());
     await page.clock.install();await page.locator('#startMock').click();await page.clock.runFor(241000);
-    assert(await page.locator('#resultPanel').isVisible());assert.equal(await page.locator('#reviewList details').count(),4);
+    assert(await page.locator('#resultPanel').isVisible());assert.equal(await page.locator('#reviewList > details').count(),4);
     assert.deepEqual(errors,[]);
     console.log('PASS: mixed answers, filters, detailed explanations, refresh restore, wrong-only retry, all correct, all unanswered, storage failure, corrupt storage, timer expiry, mobile overflow.');
     console.log('Screenshots:',output);

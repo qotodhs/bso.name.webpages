@@ -1,0 +1,25 @@
+.sheet-workspace { margin: 1.2rem 0; padding: 1rem; border: 1px solid #c6d9ce; background: #fff; color: #193e2d; min-width: 0; }
+.sheet-workspace h3 { margin: 0 0 .6rem; font-size: 1.15rem; }
+.sheet-workspace > p { line-height: 1.7; font-size: .92rem; }
+.sheet-form { display: flex; align-items: end; gap: .5rem; margin: 1rem 0; }
+.sheet-form label { flex: 1; min-width: 0; font-size: .85rem; }
+.sheet-address { display: inline-block; margin-left: .7rem; padding: .15rem .6rem; background: #e3f2e8; font-weight: 700; }
+.sheet-form input { display: block; box-sizing: border-box; width: 100%; min-width: 0; margin-top: .4rem; padding: .6rem; border: 1px solid #89ad99; background: #fff; color: #193e2d; font-size: 16px; }
+.sheet-form button, .sheet-toolbar button { min-height: 42px; padding: .5rem .8rem; border: 1px solid #49795e; background: #edf5ef; color: #193e2d; font: inherit; font-size: .9rem; cursor: pointer; }
+.sheet-toolbar { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: .8rem; }
+.sheet-scroll { max-width: 100%; overflow: auto; overscroll-behavior-x: contain; border: 1px solid #a4b7ab; }
+.sheet-workspace table.practice-sheet { table-layout: fixed; border-collapse: collapse; width: 100%; min-width: 620px; margin: 0; font-size: 14px; }
+.practice-sheet caption { padding: .5rem; text-align: left; background: #eef4ef; font-size: .85rem; }
+.practice-sheet th, .practice-sheet td { border: 1px solid #c5d2c9; padding: 0; height: 36px; }
+.practice-sheet th { text-align: center; background: #ecf0ed; color: #34483c; font-weight: 600; }
+.practice-sheet tr > th:first-child { width: 40px; }
+.practice-sheet td { background: #fff; }
+.practice-sheet td input { display: block; box-sizing: border-box; width: 100%; min-width: 0; height: 36px; margin: 0; padding: 6px; border: 0; border-radius: 0; background: transparent; color: #172d20; font: 14px/1.4 Arial, sans-serif; box-shadow: none; }
+.practice-sheet td.sheet-active { outline: 2px solid #168448; outline-offset: -2px; }
+.practice-sheet .sheet-selected { background: #d3eddd; color: #125e34; }
+.practice-sheet td input:focus { outline: 2px solid #168448; outline-offset: -2px; }
+.sheet-status { min-height: 1.5rem; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.sheet-supported { margin-top: .8rem; font-size: .85rem; line-height: 1.7; }
+.sheet-supported summary, .sheet-exercise > summary { cursor: pointer; font-weight: 700; }
+.sheet-exercise { margin-top: 1.2rem; }
+@media (max-width: 600px) { .sheet-workspace { padding: .7rem; } }
