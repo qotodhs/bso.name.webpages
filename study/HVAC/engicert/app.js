@@ -608,7 +608,7 @@
     elements.feedbackTitle.innerHTML = correct
       ? `정답입니다. — ${withInlineMath(answerLabel)}`
       : `오답입니다. 정답은 ${withInlineMath(answerLabel)} 입니다.`;
-    elements.feedbackText.innerHTML = withInlineMath(question.explanation);
+    elements.feedbackText.innerHTML = formatQuestion(question.explanation);
     const figures = explanationFiguresHtml(question);
     elements.feedbackFigures.innerHTML = figures;
     elements.feedbackFigures.classList.toggle("hidden", !figures);
@@ -775,7 +775,7 @@
           ${reviewImages ? `<div class="review-images">${reviewImages}</div>` : ""}
           <p><strong>선택:</strong> ${withInlineMath(selectedText)}</p>
           <p><strong>정답:</strong> ${withInlineMath(correctText)}</p>
-          <p>${withInlineMath(result.question.explanation)}</p>
+          <div class="explanation-text">${formatQuestion(result.question.explanation)}</div>
           ${result.question.explanationFigures?.length ? `<div class="explanation-figures">${explanationFiguresHtml(result.question)}</div>` : ""}
           <a class="theory-link" href="${escapeHtml(result.question.theory)}" title="관련 이론 노트로 이동합니다.">관련 이론 보기 ↗</a>
         </div>

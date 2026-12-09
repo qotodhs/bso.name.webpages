@@ -246,3 +246,8 @@ footer { padding: 0 24px 34px; color: var(--muted); font-size: 0.82rem; }
 .question-table th,
 .question-table td { padding: 8px 12px; border: 1px solid var(--line); text-align: left; vertical-align: top; }
 .question-table th { background: #f1f5f9; font-weight: 700; }
+
+/* 해설도 지문과 같은 서식(줄바꿈·> 박스·| 표)을 쓴다 */
+.explanation-text { margin: 5px 0 9px; }
+.explanation-text .question-line + .question-line { margin-top: 6px; }
+.explanation-text .question-box { margin: 10px 0; background: rgba(255, 255, 255, 0.7); }
