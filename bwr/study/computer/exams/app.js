@@ -253,6 +253,7 @@
       const subject = item.subject === "computer" ? "컴퓨터 일반" : "스프레드시트 일반";
       const choices = item.c.map((choice, i) => `<li class="${i === item.a ? "review-correct" : i === chosen ? "review-chosen" : ""}"><span>${i + 1}. ${escapeHTML(choice)}</span>${i === item.a ? '<strong>정답</strong>' : ''}${i === chosen ? '<strong>내 선택</strong>' : ''}</li>`).join("");
       card.innerHTML = `<summary><span class="review-state">${number}번 · ${state}</span><span>${escapeHTML(item.q)}</span></summary><div class="mock-review-body"><p class="review-source">${escapeHTML(item.sourceLabel || "예상문제")} · ${subject} · 원문 ${escapeHTML(item.number)}번</p><p class="review-answer-line"><strong>내 답</strong> ${chosen === undefined ? "선택하지 않음" : `${chosen + 1}. ${escapeHTML(item.c[chosen])}`}<br><strong>정답</strong> ${item.a + 1}. ${escapeHTML(item.c[item.a])}</p><ol class="review-choices">${choices}</ol><p><strong>${detail ? "상세 해설" : "기본 해설"}</strong> ${escapeHTML(detail?.explanation || item.e)}</p>${detail?.criterion ? `<p><strong>판별 기준</strong> ${escapeHTML(detail.criterion)}</p>` : ""}${detail?.trap ? `<p><strong>주의할 점</strong> ${escapeHTML(detail.trap)}</p>` : ""}${window.BWR_EXPLANATION_FIGURES_HTML(detail)}</div>`;
+      window.BWR_PRACTICE_SHEET.attach(card.querySelector(".mock-review-body"), item);
       $("reviewList").append(card);
     });
   }

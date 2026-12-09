@@ -52,6 +52,7 @@ function renderWrongNotes() {
     textarea.value = savedNotes[item.id] || "";
     article.querySelector(".save-wrong-note").addEventListener("click", () => saveNote(item.id, textarea.value, status));
     article.querySelector(".master-button").addEventListener("click", () => markMastered(item.id));
+    window.BWR_PRACTICE_SHEET.attach(article, item);
     wrongList.append(article);
   });
 }
