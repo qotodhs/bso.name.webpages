@@ -44,6 +44,7 @@ function renderWrongNotes() {
       <p class="correct-line"><strong>정답</strong> ${item.a + 1}. ${escapeHTML(item.c[item.a])}</p>
       <p class="base-explanation"><strong>${detailed ? "상세 해설" : "기본 해설"}</strong> ${escapeHTML(explanation)}</p>
       ${explanationGuide}
+      ${window.BWR_EXPLANATION_FIGURES_HTML(detailed)}
       <label class="wrong-note-label">내 해설 · 오답 원인<textarea rows="4" placeholder="이 문제를 틀린 이유와 다시 볼 포인트를 적으세요."></textarea></label>
       <div class="wrong-actions"><button class="save-wrong-note" type="button">내 해설 저장</button><button class="master-button" type="button">정복 처리</button><span aria-live="polite"></span></div>`;
     const textarea = article.querySelector("textarea");
