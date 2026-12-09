@@ -78,9 +78,27 @@ window.BWR_EXPLANATION_FILES = [
 
 const explanationIndexScript = document.currentScript;
 const explanationBase = new URL("./", explanationIndexScript.src);
+const explanationVersion = new URL(explanationIndexScript.src).search;
+const figureBase = new URL("../figures/", explanationBase);
+const escapeFigureHTML = (value) => String(value ?? "").replace(/[&<>"']/g,
+  (character) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"})[character]);
+
+// Paths are relative to explanations/, independent of the learning screen.
+window.BWR_EXPLANATION_FIGURES_HTML = (record) => {
+  if (!Array.isArray(record?.figures)) return "";
+  return record.figures.map((figure) => {
+    if (!figure || !figure.src || !figure.alt) return "";
+    let url;
+    try { url = new URL(figure.src, explanationBase); } catch { return ""; }
+    if (url.origin !== figureBase.origin || !url.pathname.startsWith(figureBase.pathname)
+        || !/\.(png|jpe?g|webp|svg)$/i.test(url.pathname)) return "";
+    const src = escapeFigureHTML(url.href);
+    return '<figure class="explanation-figure"><a href="' + src + '" target="_blank" rel="noopener" aria-label="해설 그림 크게 보기"><img src="' + src + '" alt="' + escapeFigureHTML(figure.alt) + '" loading="lazy" decoding="async"></a>' + (figure.caption ? '<figcaption>' + escapeFigureHTML(figure.caption) + '</figcaption>' : '') + '</figure>';
+  }).join("");
+};
 window.BWR_EXPLANATION_READY = Promise.all(window.BWR_EXPLANATION_FILES.map((filename) => new Promise((resolve, reject) => {
   const script = document.createElement("script");
-  script.src = new URL(filename, explanationBase).href;
+  script.src = new URL(filename + explanationVersion, explanationBase).href;
   script.onload = resolve;
   script.onerror = () => reject(new Error(`상세 해설을 불러오지 못했습니다: ${filename}`));
   document.head.append(script);

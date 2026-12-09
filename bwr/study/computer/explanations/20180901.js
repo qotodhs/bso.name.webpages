@@ -109,7 +109,8 @@ window.addBWRExplanations({
     "explanation": "POWER는 곱셈이 아닌 거듭제곱입니다. ④ POWER(5,3)=125이므로 15는 틀렸습니다. ① MOD(9,2)=1, ② COLUMN(C5)는 C열의 번호 3, ③ TRUNC(8.73)은 소수부를 잘라 8이므로 맞습니다. 5×3=15를 구하려면 곱셈 연산자나 PRODUCT를 사용합니다.",
     "criterion": "곱셈과 거듭제곱, MOD의 제수 부호, 음수에서 INT의 내림과 TRUNC의 절삭을 구분합니다.",
     "trap": "POWER(5,3)을 5×3으로 계산하지 않습니다. MOD(18,-4)는 양수 2가 아니라 -2입니다. 음수의 INT는 0에서 멀어질 수 있고 ODD·EVEN도 단순히 수가 커지는 방향으로 올리는 함수가 아닙니다.",
-    "reviewedAt": "2026-10-22"
+    "reviewedAt": "2026-12-09",
+    "figures": [{"src": "../figures/excel-function-results.png", "alt": "함수 결과 비교와 엑셀 행·열 설명. MOD(9,2)=1, COLUMN(C5)=3, TRUNC(8.73)=8이며 POWER(5,3)은 15가 아닌 125. C열은 세 번째 열이고 C5는 C열 5행이다.", "caption": "2018년 9월 1일 28번 · 정답 ④: POWER는 거듭제곱입니다. 그림에서 C열과 C5 위치도 확인하세요."}]
   },
   "past-20180901-09": {
     "conceptId": "cmos",
