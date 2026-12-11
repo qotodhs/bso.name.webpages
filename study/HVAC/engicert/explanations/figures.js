@@ -72,7 +72,7 @@
   }];
   [
     "HVAC-20060305-048", "HVAC-20090301-047", "HVAC-20130818-055", "HVAC-20150531-049",
-    "HVAC-20150816-050", "HVAC-20170507-042", "HVAC-20200822-053", "HVAC-20210814-051"
+    "HVAC-20150816-050", "HVAC-20170507-042", "HVAC-20140525-060", "HVAC-20200822-053", "HVAC-20210814-051"
   ].forEach((id) => { rows[id] = boilerOutput; });
   window.addHVACExplanationFigures(rows);
 })();
