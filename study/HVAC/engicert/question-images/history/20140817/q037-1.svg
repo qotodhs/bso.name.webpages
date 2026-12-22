@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="240" viewBox="0 0 320 240" font-family="sans-serif" font-size="11">
+<rect width="320" height="240" fill="#fff"/>
+<path d="M40 15 V200 H300" fill="none" stroke="#222" stroke-width="1.2"/>
+<path d="M105.8 22 L105.0 26 L104.2 30 L103.4 34 L102.6 38 L101.7 42 L100.9 46 L100.0 50 L99.1 54 L98.2 58 L97.3 62 L96.4 66 L95.4 70 L94.5 74 L93.5 78 L92.6 82 L91.6 86 L90.6 90 L89.5 94 L88.5 98 L87.5 102 L86.4 106 L85.4 110 L84.3 114 L83.2 118 L82.1 122 L81.0 126 L79.8 130 L78.7 134 L77.5 138 L76.4 142 L75.2 146 L74.0 150 L72.8 154 L71.6 158 L70.3 162 L69.1 166 L67.8 170 L66.6 174 L65.3 178" fill="none" stroke="#555"/>
+<path d="M219.3 22 L219.3 26 L219.2 30 L219.2 34 L219.1 38 L218.9 42 L218.8 46 L218.6 50 L218.5 54 L218.3 58 L218.0 62 L217.8 66 L217.6 70 L217.3 74 L217.0 78 L216.7 82 L216.4 86 L216.0 90 L215.6 94 L215.2 98 L214.8 102 L214.4 106 L214.0 110 L213.5 114 L213.0 118 L212.5 122 L212.0 126 L211.4 130 L210.9 134 L210.3 138 L209.7 142 L209.1 146 L208.4 150 L207.8 154 L207.1 158 L206.4 162 L205.7 166 L205.0 170 L204.2 174 L203.4 178" fill="none" stroke="#555"/>
+<path d="M100 50 H250 L210 140 H100 Z" fill="none" stroke="#000" stroke-width="1.6"/>
+<path d="M100 140 V200 M210 140 V200 M250 50 V200" stroke="#000" stroke-dasharray="3 3"/>
+<text x="175" y="45" text-anchor="middle">50℃</text><text x="155" y="135" text-anchor="middle">0℃</text>
+<text x="90" y="48">3</text><text x="255" y="48">2</text><text x="90" y="145">4</text><text x="214" y="152">1</text>
+<text x="100" y="214" text-anchor="middle">115</text><text x="210" y="214" text-anchor="middle">148.5</text><text x="254" y="214" text-anchor="middle">157.5</text>
+<text x="170" y="232" text-anchor="middle">엔탈피 [kcal/kg]</text>
+<text transform="translate(24 110) rotate(-90)" text-anchor="middle">압력 [kg/cm²]</text>
+</svg>
