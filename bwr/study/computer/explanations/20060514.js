@@ -61,5 +61,12 @@ window.addBWRExplanations({
     "criterion": "FALSE는 정확한 일치, TRUE·생략은 정렬된 첫 열의 근사값 검색입니다.",
     "trap": "VLOOKUP의 첫 열과 HLOOKUP의 첫 행을 혼동하지 않습니다. 정확한 일치에는 정렬이 필요하지 않습니다.",
     "reviewedAt": "2026-11-09"
+  },
+  "past-20060514-01": {
+    "conceptId": "windows-shortcuts",
+    "explanation": "① 새로 고침은 F5이며 F3은 탐색기에서 파일·폴더 검색에 쓰이므로 정답입니다. ② Alt+F4는 현재 항목이나 프로그램 종료, ③ Ctrl+Esc는 시작 메뉴 표시, ④ Alt+Tab은 열린 창 전환이므로 맞습니다. 검색과 화면 갱신의 기능을 구분합니다.",
+    "criterion": "검색 F3, 새로 고침 F5, 이름 변경 F2와 창 전환·종료를 구분합니다.",
+    "trap": "기능 키의 숫자를 혼동하지 않습니다. 구형 Windows의 부팅 키는 출제 당시 환경에 맞춰 판단합니다.",
+    "reviewedAt": "2026-12-07"
   }
 });

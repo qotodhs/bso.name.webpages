@@ -47,5 +47,12 @@ window.addBWRExplanations({
     "criterion": "원본 데이터·피벗 결과·연결 차트를 구분합니다.",
     "trap": "표 전체 삭제, 값 셀 직접 편집, 필드 초기화와 새로 고침은 서로 다른 작업입니다.",
     "reviewedAt": "2026-10-02"
+  },
+  "past-20030504-07": {
+    "conceptId": "url-structure",
+    "explanation": "② 이메일 작성용 주소는 mailto:kcci@korcham.net 형식입니다. mailto 뒤에는 콜론만 붙입니다. ① http는 웹, ③ ftp는 파일 전송, ④ telnet은 출제 당시의 원격 접속용 URL 형식입니다. URL은 스킴에 따라 구조가 달라지므로 모든 주소에 ://를 붙이지 않습니다.",
+    "criterion": "웹 주소에서는 스킴·호스트·포트·경로 순서를 확인합니다.",
+    "trap": "형식 설명의 대괄호는 선택 항목을 뜻하며 주소에 그대로 입력하는 문자가 아닙니다. mailto는 이메일 주소 앞에 mailto:를 붙입니다.",
+    "reviewedAt": "2026-12-01"
   }
 });
