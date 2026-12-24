@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="450" viewBox="0 0 760 450" font-family="'Pretendard','Apple SD Gothic Neo','Noto Sans KR',sans-serif">
+<rect width="760" height="450" fill="#ffffff"/>
+<defs><marker id="a-cw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#ea580c"/></marker><marker id="a-ch" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#1d4ed8"/></marker><marker id="a-hw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#dc2626"/></marker></defs>
+<rect x="12" y="12" width="470" height="396" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="6 4"/>
+<text x="24" y="32" font-size="13" fill="#64748b" font-weight="700">열원 쪽</text>
+<rect x="560" y="12" width="188" height="396" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="6 4"/>
+<text x="572" y="32" font-size="13" fill="#64748b" font-weight="700">공조기 쪽</text>
+<rect x="30" y="52" width="110" height="80" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+<text x="85" y="88" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="700">냉각탑</text>
+<text x="85" y="108" font-size="11" fill="#64748b" text-anchor="middle">열을 대기로</text>
+<text x="310" y="50" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="700">냉동기</text>
+<rect x="240" y="58" width="140" height="196" rx="6" fill="#f1f5f9" stroke="#475569" stroke-width="2"/>
+<rect x="254" y="68" width="112" height="56" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+<text x="310" y="101" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="700">응축기</text>
+<text x="310" y="162" font-size="11" fill="#64748b" text-anchor="middle">압축기·팽창밸브</text>
+<rect x="254" y="188" width="112" height="56" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+<text x="310" y="221" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="700">증발기</text>
+<rect x="254" y="316" width="112" height="56" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+<text x="310" y="349" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="700">보일러</text>
+<rect x="576" y="52" width="156" height="340" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="2"/>
+<text x="654" y="76" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="700">공조기(AHU)</text>
+<text x="654" y="96" font-size="10.5" fill="#64748b" text-anchor="middle">필터 → 코일 → 가습 → 송풍기</text>
+<rect x="600" y="186" width="108" height="70" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+<text x="654" y="226" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="700">냉수코일</text>
+<rect x="600" y="300" width="108" height="70" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+<text x="654" y="332" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="700">가열코일</text>
+<text x="654" y="350" font-size="11" fill="#64748b" text-anchor="middle">(온수·증기)</text>
+<line x1="140" y1="112" x2="252" y2="112" stroke="#ea580c" stroke-width="3" marker-end="url(#a-cw)"/>
+<circle cx="196" cy="112" r="11" fill="#ffffff" stroke="#ea580c" stroke-width="2.5"/><text x="196" y="116" font-size="11" fill="#ea580c" text-anchor="middle" font-weight="700">P</text>
+<line x1="254" y1="80" x2="142" y2="80" stroke="#ea580c" stroke-width="3" marker-end="url(#a-cw)"/>
+<text x="196" y="74" font-size="11" fill="#ea580c" text-anchor="middle">37 ℃</text>
+<text x="234" y="127" font-size="11" fill="#ea580c" text-anchor="middle">32 ℃</text>
+<text x="196" y="142" font-size="12" fill="#ea580c" text-anchor="middle" font-weight="700">냉각수 펌프</text>
+<line x1="366" y1="204" x2="598" y2="204" stroke="#1d4ed8" stroke-width="3" marker-end="url(#a-ch)"/>
+<circle cx="470" cy="204" r="11" fill="#ffffff" stroke="#1d4ed8" stroke-width="2.5"/><text x="470" y="208" font-size="11" fill="#1d4ed8" text-anchor="middle" font-weight="700">P</text>
+<line x1="600" y1="238" x2="368" y2="238" stroke="#1d4ed8" stroke-width="3" marker-end="url(#a-ch)"/>
+<text x="470" y="188" font-size="12" fill="#1d4ed8" text-anchor="middle" font-weight="700">냉수 펌프</text>
+<text x="560" y="198" font-size="11" fill="#1d4ed8" text-anchor="middle">7 ℃</text>
+<text x="560" y="254" font-size="11" fill="#1d4ed8" text-anchor="middle">12 ℃</text>
+<line x1="366" y1="326" x2="598" y2="326" stroke="#dc2626" stroke-width="3" marker-end="url(#a-hw)"/>
+<circle cx="470" cy="326" r="11" fill="#ffffff" stroke="#dc2626" stroke-width="2.5"/><text x="470" y="330" font-size="11" fill="#dc2626" text-anchor="middle" font-weight="700">P</text>
+<line x1="600" y1="358" x2="368" y2="358" stroke="#dc2626" stroke-width="3" marker-end="url(#a-hw)"/>
+<text x="470" y="310" font-size="12" fill="#dc2626" text-anchor="middle" font-weight="700">온수 펌프</text>
+<text x="420" y="392" font-size="11" fill="#dc2626" text-anchor="middle">증기면 코일 → 트랩 → 응축수(진공) 펌프 → 보일러</text>
+<text x="380" y="432" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="700">냉각수는 냉동기 응축기와 냉각탑 사이만 돈다 — 공조기에 닿는 것은 냉수·온수·증기(응축수)뿐이다</text>
+</svg>

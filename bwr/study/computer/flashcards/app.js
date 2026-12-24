@@ -88,6 +88,9 @@
     $("questionTitle").textContent = item.q;
     $("answers").replaceChildren();
     $("instantResult").hidden = true;
+    $("explanationFigures").replaceChildren();
+    $("spreadsheetPractice").hidden = true;
+    $("spreadsheetPractice").replaceChildren();
     $("noteEditor").hidden = true;
     $("userExplanation").value = notes[item.id] || "";
     $("noteStatus").textContent = "";
@@ -132,7 +135,12 @@
     $("scorePosition").textContent = `정답 ${score}`;
     const detailed = (window.BWR_EXPLANATIONS || {})[item.id];
     $("explanation").textContent = detailed?.explanation || item.e;
+    $("explanationFigures").innerHTML = window.BWR_EXPLANATION_FIGURES_HTML(detailed);
     $("instantResult").hidden = false;
+    if (item.subject === "spreadsheet") {
+      window.BWR_PRACTICE_SHEET.mount($("spreadsheetPractice"), item);
+      $("spreadsheetPractice").hidden = false;
+    }
     $("noteEditor").hidden = false;
     $("nextQuestion").disabled = false;
     $("nextQuestion").focus();

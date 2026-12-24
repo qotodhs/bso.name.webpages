@@ -96,6 +96,7 @@
     el("cardMistake").textContent = mistakeText(card);
     el("cardExplanationSection").hidden = card.linkedExplanations.length === 0;
     el("cardExplanationPreview").textContent = explanationPreview(card);
+    el("cardExplanationFigures").innerHTML = card.linkedExplanations.map((record) => window.BWR_EXPLANATION_FIGURES_HTML(record)).join("");
     el("cardHint").hidden = flipped;
     el("conceptDetails").hidden = !flipped;
     el("knownCard").textContent = known.has(card.id) ? "알고 있어요 ✓" : "알아요 ✓";
@@ -112,9 +113,11 @@
 
   function initialize() {
     buildCards();
-    el("flashcard").addEventListener("click", flip);
+    el("flashcard").addEventListener("click", (event) => {
+      if (!event.target.closest("a")) flip();
+    });
     el("flashcard").addEventListener("keydown", (event) => {
-      if (event.key === "Enter" || event.key === " ") { event.preventDefault(); flip(); }
+      if (!event.target.closest("a") && (event.key === "Enter" || event.key === " ")) { event.preventDefault(); flip(); }
     });
     el("prevCard").addEventListener("click", () => move(-1));
     el("nextCard").addEventListener("click", () => move(1));

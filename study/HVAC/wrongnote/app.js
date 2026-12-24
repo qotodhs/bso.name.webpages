@@ -43,6 +43,13 @@
     }
   }
 
+  // 지문·해설의 줄바꿈·보기 박스(>)·표(|) — 규칙은 questions.js 의 HVAC_formatQuestion
+  function formatText(text) {
+    return typeof window.HVAC_formatQuestion === "function"
+      ? window.HVAC_formatQuestion(text, withInlineMath)
+      : withInlineMath(text);
+  }
+
   function withInlineMath(text) {
     return String(text ?? "")
       .split(/\$([^$]+)\$/g)
@@ -126,7 +133,7 @@
             <span class="badge">${escapeHtml(SUBJECTS[question.subject]?.short || question.subject)}</span>
             <span class="badge neutral">${escapeHtml(question.topic)}</span>
           </div>
-          <h2>${typeof window.HVAC_formatQuestion === "function" ? window.HVAC_formatQuestion(question.question, withInlineMath) : withInlineMath(question.question)}</h2>
+          <h2>${formatText(question.question)}</h2>
         </div>
         <button class="button secondary small master-button" type="button">정복 처리</button>
       </div>
@@ -136,7 +143,7 @@
         <summary>정답과 해설 확인</summary>
         <div class="explanation-body">
           <p><strong>정답:</strong> ${choiceMarks[question.answer]} ${withInlineMath(question.choices[question.answer])}</p>
-          <p>${withInlineMath(question.explanation)}</p>
+          <div class="explanation-text">${formatText(question.explanation)}</div>
           <a class="button secondary small" href="${escapeHtml(question.theory)}">관련 이론 보기 ↗</a>
         </div>
       </details>
@@ -172,8 +179,8 @@
           ? `${choiceMarks[question.answer]}번`
           : `${choiceMarks[question.answer]} ${answerText}`;
         feedback.innerHTML = correct
-          ? `<strong>정답입니다. — ${withInlineMath(answerLabel)}</strong><span>${withInlineMath(question.explanation)}</span>`
-          : `<strong>오답입니다. 정답은 ${withInlineMath(answerLabel)} 입니다.</strong><span>${withInlineMath(question.explanation)}</span>`;
+          ? `<strong>정답입니다. — ${withInlineMath(answerLabel)}</strong><div class="explanation-text">${formatText(question.explanation)}</div>`
+          : `<strong>오답입니다. 정답은 ${withInlineMath(answerLabel)} 입니다.</strong><div class="explanation-text">${formatText(question.explanation)}</div>`;
       }, { once: true });
     });
 

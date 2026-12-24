@@ -1,0 +1,4 @@
+.explanation-figure { width: 100%; max-width: 760px; margin: 1.25rem 0; }
+.explanation-figure a { display: block; }
+.explanation-figure img { display: block; width: 100%; max-width: 100%; height: auto; border: 1px solid #d7e1dc; border-radius: 12px; background: #fff; }
+.explanation-figure figcaption { margin-top: .6rem; color: #4b5d56; font-size: .9rem; line-height: 1.6; overflow-wrap: anywhere; }
