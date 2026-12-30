@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="230" viewBox="0 0 400 230" font-family="Times New Roman, serif" font-size="17">
+  <rect width="400" height="230" fill="#fff"/>
+  <g fill="none" stroke="#000" stroke-width="1.6">
+    <!-- 위 가지: a — 8Ω — 접점 — r3 — b -->
+    <path d="M80 50 H120 l5 -7 l8 14 l8 -14 l8 14 l8 -14 l8 14 l5 -7 H200 H230 l5 -7 l8 14 l8 -14 l8 14 l8 -14 l8 14 l5 -7 H310 V150"/>
+    <!-- 아래 가지 -->
+    <path d="M80 50 V150 H120 l5 -7 l8 14 l8 -14 l8 14 l8 -14 l8 14 l5 -7 H200 H230 l5 -7 l8 14 l8 -14 l8 14 l8 -14 l8 14 l5 -7 H310"/>
+    <!-- 스위치 -->
+    <path d="M200 50 V82 M200 118 V150 M200 118 L214 86"/>
+    <!-- 입출력 단자 -->
+    <path d="M25 100 H80 M310 100 H370"/>
+    <!-- 100V 치수선 -->
+    <path d="M80 160 V200 M310 160 V200 M84 190 H306"/>
+  </g>
+  <circle cx="200" cy="82" r="3" fill="#fff" stroke="#000" stroke-width="1.4"/>
+  <circle cx="200" cy="118" r="3" fill="#fff" stroke="#000" stroke-width="1.4"/>
+  <circle cx="80" cy="100" r="3"/><circle cx="310" cy="100" r="3"/>
+  <circle cx="200" cy="50" r="2.5"/><circle cx="200" cy="150" r="2.5"/>
+  <path d="M80 100 l-12 -5 v10 z"/>
+  <path d="M84 190 l10 -4 v8 z M306 190 l-10 -4 v8 z"/>
+  <text x="40" y="92" font-style="italic">I</text>
+  <text x="88" y="106">a</text>
+  <text x="292" y="106">b</text>
+  <text x="140" y="34">8 Ω</text>
+  <text x="250" y="34" font-style="italic">r<tspan font-size="12" dy="4">3</tspan></text>
+  <text x="140" y="178">4 Ω</text>
+  <text x="250" y="178" font-style="italic">r<tspan font-size="12" dy="4">4</tspan></text>
+  <text x="220" y="106" font-style="italic">S</text>
+  <text x="172" y="218">100 V</text>
+</svg>
