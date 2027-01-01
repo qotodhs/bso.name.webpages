@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="696" viewBox="0 0 660 696" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif">
+<title>코니시·랭커셔·셸·드럼 보일러 개략도</title>
+<rect width="660" height="696" fill="#ffffff"/>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#ea580c"/></marker></defs>
+<text x="14" y="24" font-size="17" fill="#1e293b" font-weight="700">노통 보일러 — 노통이 몇 개인가</text>
+<rect x="14" y="36" width="16" height="12" rx="2" fill="#bfdbfe" stroke="#2563eb"/>
+<text x="36" y="46" font-size="12" fill="#1e293b">물</text>
+<rect x="64" y="36" width="16" height="12" rx="2" fill="#f1f5f9" stroke="#94a3b8"/>
+<text x="86" y="46" font-size="12" fill="#1e293b">증기 공간</text>
+<rect x="150" y="36" width="16" height="12" rx="2" fill="#fed7aa" stroke="#ea580c"/>
+<text x="172" y="46" font-size="12" fill="#1e293b">연소가스</text>
+<text x="646" y="46" font-size="11" fill="#64748b" text-anchor="end">개략도 · 원은 동체를 끝에서 본 단면</text>
+<rect x="8" y="58" width="320" height="255" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="20" y="80" font-size="15" fill="#1e293b" font-weight="700">코니시 (Cornish)</text>
+<text x="316" y="80" font-size="11" fill="#64748b" text-anchor="end">노통 1개</text>
+<defs><clipPath id="c0"><circle cx="80" cy="160" r="56"/></clipPath></defs>
+<g clip-path="url(#c0)"><rect x="24" y="104" width="112" height="112" fill="#bfdbfe"/><rect x="24" y="104" width="112" height="30.80000000000001" fill="#f1f5f9"/></g>
+<line x1="24" y1="134.8" x2="136" y2="134.8" stroke="#2563eb" stroke-dasharray="4 3"/>
+<circle cx="80" cy="176" r="24" fill="#fed7aa" stroke="#ea580c" stroke-width="1.8"/>
+<circle cx="80" cy="160" r="56" fill="none" stroke="#334155" stroke-width="3"/>
+<text x="80" y="232" font-size="11" fill="#64748b" text-anchor="middle">끝에서 본 모습</text>
+<rect x="158" y="128" width="156" height="62" rx="31" fill="#bfdbfe" stroke="#334155" stroke-width="3"/>
+<rect x="177.84" y="130" width="116.32" height="16.12" fill="#f1f5f9"/>
+<rect x="158" y="153.42000000000002" width="156" height="21.080000000000002" rx="4" fill="#fed7aa" stroke="#ea580c" stroke-width="1.8"/>
+<path d="M164,171.5 q8,-18.972 16,0 q6,-12.648000000000001 12,0 z" fill="#ea580c" opacity="0.85"/>
+<line x1="202" y1="163.96" x2="306" y2="163.96" stroke="#ea580c" stroke-width="1.5" marker-end="url(#ar)"/>
+<text x="162" y="206" font-size="11" fill="#64748b">앞: 노통 안에서 연소</text>
+<text x="314" y="206" font-size="11" fill="#64748b" text-anchor="end">뒤 → 연도</text>
+<text x="236" y="120" font-size="11" fill="#64748b" text-anchor="middle">옆에서 본 모습</text>
+<text x="20" y="260" font-size="12" fill="#1e293b">큰 동체(shell) 속을 굵은 노통 하나가 관통</text>
+<text x="20" y="278" font-size="12" fill="#64748b">노통 안에서 불을 때고, 가스가 노통을 지나 뒤로</text>
+<text x="20" y="296" font-size="12" fill="#64748b">구조가 간단해 청소 쉬움 · 전열면적 작아 효율 낮음</text>
+<rect x="338" y="58" width="320" height="255" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="350" y="80" font-size="15" fill="#1e293b" font-weight="700">랭커셔 (Lancashire)</text>
+<text x="646" y="80" font-size="11" fill="#64748b" text-anchor="end">노통 2개</text>
+<defs><clipPath id="c1"><circle cx="410" cy="160" r="56"/></clipPath></defs>
+<g clip-path="url(#c1)"><rect x="354" y="104" width="112" height="112" fill="#bfdbfe"/><rect x="354" y="104" width="112" height="30.80000000000001" fill="#f1f5f9"/></g>
+<line x1="354" y1="134.8" x2="466" y2="134.8" stroke="#2563eb" stroke-dasharray="4 3"/>
+<circle cx="388" cy="176" r="19" fill="#fed7aa" stroke="#ea580c" stroke-width="1.8"/>
+<circle cx="432" cy="176" r="19" fill="#fed7aa" stroke="#ea580c" stroke-width="1.8"/>
+<circle cx="410" cy="160" r="56" fill="none" stroke="#334155" stroke-width="3"/>
+<text x="410" y="232" font-size="11" fill="#64748b" text-anchor="middle">끝에서 본 모습</text>
+<rect x="488" y="128" width="156" height="62" rx="31" fill="#bfdbfe" stroke="#334155" stroke-width="3"/>
+<rect x="507.84" y="130" width="116.32" height="16.12" fill="#f1f5f9"/>
+<rect x="488" y="153.42000000000002" width="156" height="21.080000000000002" rx="4" fill="#fed7aa" stroke="#ea580c" stroke-width="1.8"/>
+<path d="M494,171.5 q8,-18.972 16,0 q6,-12.648000000000001 12,0 z" fill="#ea580c" opacity="0.85"/>
+<line x1="532" y1="163.96" x2="636" y2="163.96" stroke="#ea580c" stroke-width="1.5" marker-end="url(#ar)"/>
+<text x="492" y="206" font-size="11" fill="#64748b">앞: 노통 안에서 연소</text>
+<text x="644" y="206" font-size="11" fill="#64748b" text-anchor="end">뒤 → 연도</text>
+<text x="566" y="120" font-size="11" fill="#64748b" text-anchor="middle">옆에서는 두 노통이 겹쳐 보인다</text>
+<text x="350" y="260" font-size="12" fill="#1e293b">같은 동체에 노통 두 개를 나란히</text>
+<text x="350" y="278" font-size="12" fill="#64748b">코니시보다 화격자·전열면적이 커 증기량이 많다</text>
+<text x="350" y="296" font-size="12" fill="#ea580c" font-weight="700">노통 2개 = 랭커셔, 1개 = 코니시</text>
+<rect x="8" y="323" width="320" height="270" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="20" y="345" font-size="15" fill="#1e293b" font-weight="700">셸 (Shell) 보일러</text>
+<text x="316" y="345" font-size="11" fill="#64748b" text-anchor="end">원통형의 총칭</text>
+<defs><clipPath id="c2"><circle cx="80" cy="425" r="56"/></clipPath></defs>
+<g clip-path="url(#c2)"><rect x="24" y="369" width="112" height="112" fill="#bfdbfe"/><rect x="24" y="369" width="112" height="30.80000000000001" fill="#f1f5f9"/></g>
+<line x1="24" y1="399.8" x2="136" y2="399.8" stroke="#2563eb" stroke-dasharray="4 3"/>
+<circle cx="62" cy="447" r="20" fill="#fed7aa" stroke="#ea580c" stroke-width="1.8"/>
+<circle cx="100" cy="410" r="6" fill="#fed7aa" stroke="#ea580c" stroke-width="1.8"/>
+<circle cx="112" cy="428" r="6" fill="#fed7aa" stroke="#ea580c" stroke-width="1.8"/>
+<circle cx="98" cy="444" r="6" fill="#fed7aa" stroke="#ea580c" stroke-width="1.8"/>
+<circle cx="110" cy="460" r="6" fill="#fed7aa" stroke="#ea580c" stroke-width="1.8"/>
+<circle cx="88" cy="466" r="6" fill="#fed7aa" stroke="#ea580c" stroke-width="1.8"/>
+<circle cx="80" cy="425" r="56" fill="none" stroke="#334155" stroke-width="3"/>
+<text x="80" y="497" font-size="11" fill="#64748b" text-anchor="middle">예: 노통연관</text>
+<text x="158" y="395" font-size="12" fill="#1e293b">큰 동체(shell)에</text>
+<text x="158" y="413" font-size="12" fill="#1e293b">물을 담는 보일러</text>
+<text x="158" y="431" font-size="12" fill="#1e293b">전체를 부르는 이름</text>
+<text x="158" y="459" font-size="12" fill="#64748b">입형 · 노통 · 연관 ·</text>
+<text x="158" y="477" font-size="12" fill="#64748b">노통연관이 모두 셸</text>
+<text x="20" y="540" font-size="12" fill="#1e293b">노통의 개수를 정하는 이름이 아니다</text>
+<text x="20" y="558" font-size="12" fill="#64748b">코니시·랭커셔도 셸 보일러의 한 갈래</text>
+<text x="20" y="576" font-size="12" fill="#64748b">↔ 물을 가는 관에 담는 수관식과 대비</text>
+<rect x="338" y="323" width="320" height="270" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="350" y="345" font-size="15" fill="#1e293b" font-weight="700">드럼 (Drum) 보일러</text>
+<text x="646" y="345" font-size="11" fill="#64748b" text-anchor="end">드럼을 가진 수관식</text>
+<rect x="368" y="375" width="130" height="140" rx="6" fill="#fed7aa" opacity="0.55"/>
+<line x1="384" y1="391" x2="384" y2="499" stroke="#2563eb" stroke-width="5"/>
+<line x1="404" y1="391" x2="404" y2="499" stroke="#2563eb" stroke-width="5"/>
+<line x1="424" y1="391" x2="424" y2="499" stroke="#2563eb" stroke-width="5"/>
+<line x1="444" y1="391" x2="444" y2="499" stroke="#2563eb" stroke-width="5"/>
+<line x1="464" y1="391" x2="464" y2="499" stroke="#2563eb" stroke-width="5"/>
+<line x1="484" y1="391" x2="484" y2="499" stroke="#2563eb" stroke-width="5"/>
+<rect x="372" y="369" width="122" height="30" rx="15" fill="#bfdbfe" stroke="#334155" stroke-width="3"/>
+<rect x="374" y="371" width="118" height="12" rx="6" fill="#f1f5f9"/>
+<rect x="372" y="493" width="122" height="26" rx="13" fill="#bfdbfe" stroke="#334155" stroke-width="3"/>
+<text x="506" y="389" font-size="11" fill="#64748b">← 기수드럼</text>
+<text x="506" y="447" font-size="11" fill="#64748b">← 수관(물이 관 안)</text>
+<text x="506" y="511" font-size="11" fill="#64748b">← 물드럼</text>
+<text x="350" y="540" font-size="12" fill="#1e293b">드럼(동)과 수관으로 된 보일러를 부르는 말</text>
+<text x="350" y="558" font-size="12" fill="#64748b">가스는 관 밖 — 노통 보일러와 반대</text>
+<text x="350" y="576" font-size="12" fill="#64748b">드럼이 없는 수관식은 관류 보일러</text>
+<rect x="8" y="603" width="650" height="84" rx="10" fill="#fff7ed" stroke="#fdba74"/>
+<text x="20" y="625" font-size="13" fill="#1e293b" font-weight="700">가르는 기준</text>
+<text x="20" y="645" font-size="12" fill="#1e293b">노통 개수로 이름이 붙는 것은 노통 보일러뿐 — 1개 코니시, 2개 랭커셔</text>
+<text x="20" y="663" font-size="12" fill="#64748b">셸은 원통형 전체, 드럼은 드럼을 가진 보일러를 부르는 큰 분류 이름이라</text>
+<text x="20" y="679" font-size="12" fill="#64748b">노통의 개수와는 상관이 없다</text>
+</svg>
