@@ -147,6 +147,26 @@ for (const [id, ref] of Object.entries(linkRows)) {
   else if (sec && !(Number(sec) >= 1 && Number(sec) <= target.sections.length)) fail("theory-links.js", `${id} → 없는 절: ${ref}`);
 }
 
+// 2-2. 강조 문구(explanations/theory-marks.js)가 그 문항의 도착 절에 실제로 있는가
+const marksFile = path.join(explDir, "theory-marks.js");
+if (fs.existsSync(marksFile)) {
+  const markRows = {};
+  vm.runInNewContext(fs.readFileSync(marksFile, "utf8"),
+    { window: { addHVACTheoryMarks: (rows) => Object.assign(markRows, rows) } }, { filename: "theory-marks.js" });
+  const squeeze = (text) => String(text).replace(/\s+/g, "");
+  for (const [id, value] of Object.entries(markRows)) {
+    const ref = linkRows[id];
+    const [cid, sec] = String(ref || "").split("#");
+    const section = sec ? byId.get(cid)?.sections[Number(sec) - 1] : null;
+    if (!section) { fail("theory-marks.js", `${id} → 절 단위 링크가 없다(${ref || "링크 없음"})`); continue; }
+    const text = squeeze(textsOf({ sections: [section] }).join("\n"));
+    for (const phrase of [].concat(value)) {
+      if (!phrase || /\$/.test(phrase)) fail("theory-marks.js", `${id} → 빈 문구이거나 수식이 든 문구: '${phrase}'`);
+      else if (!text.includes(squeeze(phrase))) fail("theory-marks.js", `${id} → ${ref} 에 없는 문구: '${phrase}'`);
+    }
+  }
+}
+
 // 3. 스냅숏
 const snapshotOut = option("--snapshot");
 if (snapshotOut) {

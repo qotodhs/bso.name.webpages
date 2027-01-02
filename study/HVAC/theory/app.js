@@ -23,6 +23,9 @@
   const params = new URLSearchParams(location.search);
   const requestedSubject = params.get("subject") || "";
   const requestedTopic = params.get("topic") || "";
+  // 문제은행의 '관련 이론 보기' 가 붙여 보내는 강조 문구(engicert/explanations/theory-marks.js).
+  // 처음 도착한 절에서 한 번만 쓰고 주소에서 지운다 — 목차를 눌러 옮겨 다닐 때 다시 칠하지 않게.
+  let pendingMarks = params.getAll("mark").map((mark) => mark.trim()).filter(Boolean);
 
   function escapeHtml(value) {
     return String(value)
@@ -538,6 +541,36 @@
 
   let shownChapter = null;
 
+  // 도착한 절에서 문구가 든 줄을 칠한다. 한 줄 = 목록 항목·문단·표 행·소제목·공식 행.
+  // 바깥 상자와 안쪽 줄이 함께 걸리면 가장 안쪽 줄만 칠한다. 칠한 첫 줄을 돌려준다.
+  const MARK_LINES = "li, p, tbody tr, h4, figcaption, .formula-row";
+  const squeeze = (text) => text.replace(/\s+/g, "");
+  function visibleText(element) {
+    const copy = element.cloneNode(true);
+    copy.querySelectorAll(".katex-mathml").forEach((node) => node.remove());
+    return squeeze(copy.textContent);
+  }
+  function markLines(section, phrases) {
+    const wanted = phrases.map(squeeze).filter(Boolean);
+    if (!wanted.length) return null;
+    document.querySelectorAll(".is-marked").forEach((node) => node.classList.remove("is-marked"));
+    const lines = [...section.querySelectorAll(MARK_LINES)].filter((line) => !line.closest(".katex"));
+    const hits = lines.filter((line) => {
+      const text = visibleText(line);
+      return wanted.some((phrase) => text.includes(phrase));
+    });
+    const innermost = hits.filter((line) => !hits.some((other) => other !== line && line.contains(other)));
+    innermost.forEach((line) => line.classList.add("is-marked"));
+    return innermost[0] || null;
+  }
+  // 절 제목을 잠깐 칠해 어디에 도착했는지 보여 준다(강조 문구가 없는 링크도 마찬가지)
+  function flashLanding(section) {
+    section.classList.remove("is-landed");
+    void section.offsetWidth;
+    section.classList.add("is-landed");
+    window.setTimeout(() => section.classList.remove("is-landed"), 2400);
+  }
+
   function route() {
     const hash = decodeURIComponent(location.hash.slice(1));
     const [id, number] = hash.split("__");
@@ -565,8 +598,18 @@
 
     const target = number ? document.getElementById(`${chapter.id}__${number}`) : null;
     if (target) {
+      const marked = markLines(target, pendingMarks);
+      if (pendingMarks.length) {
+        pendingMarks = [];
+        const url = new URL(location.href);
+        url.searchParams.delete("mark");
+        history.replaceState(null, "", url.href);
+      }
+      flashLanding(target);
       // 처음 열 때는 글꼴·수식이 늦게 자리를 잡아 위치가 밀리므로 load 뒤에 한 번 더 맞춘다
-      const go = () => target.scrollIntoView({ block: "start", behavior: "instant" });
+      const go = marked
+        ? () => marked.scrollIntoView({ block: "center", behavior: "instant" })
+        : () => target.scrollIntoView({ block: "start", behavior: "instant" });
       go();
       if (document.readyState !== "complete") window.addEventListener("load", go, { once: true });
     } else if (changed) {
