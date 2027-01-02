@@ -9,6 +9,7 @@ const hvacExplanationVersion = new URL(document.currentScript.src).searchParams.
   "source-incomplete.js",
   "figures.js",
   "theory-links.js",
+  "theory-marks.js",
   "20030316.js",
   "20030525.js",
   "20030810.js",

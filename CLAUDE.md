@@ -17,6 +17,7 @@ study/HVAC/
       source-notes.js  원문 자료가 유실된 문항 안내문
       source-incomplete.js  그 문항들의 해설 (회차 파일보다 먼저 로드)
       theory-links.js  문항별 '관련 이론 보기' 대상 { 문항 ID: "chapterId#절번호" }
+      theory-marks.js  그 절에서 칠해 보여 줄 근거 문구 { 문항 ID: "문구" | ["문구", …] }
       YYYYMMDD.js      회차별 해설
   theory/              이론 노트
     theory.js          로더 + 데이터 형식 주석(정본) + THEORY_DATA_VERSION
@@ -131,6 +132,13 @@ node scripts/validate_hvac_theory.mjs --baseline origin/main # 문장을 옮기�
    같은 연결을 거꾸로도 쓴다 — 이론 노트가 절마다 '이 절의 기출 N문항 풀기' 를 그리고,
    문제은행은 `?theory=chapterId#절번호`(또는 `?theory=chapterId` 로 챕터 전체)를 받아 그 문항만 연다. 대상 챕터·절이 실재하는지는
    `validate_hvac_theory.mjs` 가 확인하므로, 절 순서를 바꾸면 이 파일의 번호도 함께 고친다
+5. 근거가 절의 어느 줄인지 `explanations/theory-marks.js` 에 문구로 적는다. 문제은행이 `?mark=` 로
+   넘기면 이론 노트가 그 문구가 든 줄(판별 기준·핵심·공식 행·표 행·목록·함정)을 노랗게 칠하고 첫 줄로
+   스크롤한다. 사용자가 '관련 이론 보기' 로 가서 어디를 봐야 할지 몰랐던 데서 나왔다(2027-01-02).
+   문구는 수식이 아닌 글자로, 그 절에 그대로 있어야 한다 — 검사기가 없는 문구를 잡는다.
+   문구가 없는 문항도 도착한 절 제목은 잠깐 칠해진다. 기존 해설 문항은
+   `node scripts/build_hvac_theory_marks.mjs` 가 닮은 줄로 채웠고(2,912 / 3,351), 새 문항은 손으로 적거나
+   이 스크립트를 다시 돌린다(있는 문구는 건드리지 않는다). 절 내용을 고치면 검사기가 사라진 문구를 잡는다
 
 ## 데이터 결함 — 자주 나오는 네 가지
 
@@ -169,6 +177,7 @@ window.addHVACExplanations=(r)=>Object.assign(window.HVAC_EXPLANATIONS,r);
 window.addHVACSourceNotes=(r)=>Object.assign(window.HVAC_SOURCE_NOTES,r);
 window.addHVACExplanationFigures=()=>{};
 window.addHVACTheoryLinks=()=>{};
+window.addHVACTheoryMarks=()=>{};
 const idx=fs.readFileSync('explanations/index.js','utf8');
 [...idx.matchAll(/\"([0-9a-z-]+\.js)\"/g)].map(m=>m[1]).forEach(f=>eval(fs.readFileSync('explanations/'+f,'utf8')));
 const exp=window.HVAC_EXPLANATIONS, marks=['①','②','③','④']; let bad=[];
@@ -201,6 +210,10 @@ console.log('해설:', Object.keys(exp).length, '| 정답 불일치:', bad);
 `?v=` 와 `theory.js` 의 `THEORY_DATA_VERSION` 을 같은 새 값(날짜, 같은 날 두 번째면 `2026-11-09b`)으로 올린다.
 `questions.js` 가 자기 `?v=` 를 해설·문항 데이터 120개 파일에 그대로 붙이므로, 이것만 올리면
 사용자 브라우저가 예전 파일을 쓰지 않는다. 올리지 않으면 배포 후에도 예전 해설·이론 링크가 보인다.
+이미 열려 있던 탭은 `questions.js` 끝의 새 판 알림이 맡는다. 탭으로 돌아올 때와 15분마다 그 페이지 HTML 을
+캐시 없이 다시 받아 `questions.js?v=` 가 달라졌으면 '새로고침' 띠를 띄운다. 그래서 세 `index.html` 의
+`questions.js?v=` 를 올리지 않으면 이 알림도 뜨지 않는다. 사용자가 고친 문항을 예전 모습 그대로 다시
+보내면(2027-01-02 에 네 번 연달아) 대개 며칠 열어 둔 탭이다
 
 ## 과목 매핑 (2025년 출제기준)
 

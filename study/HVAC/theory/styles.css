@@ -303,6 +303,12 @@ input:focus, select:focus, textarea:focus { outline: 3px solid rgba(8,145,178,0.
 /* ── 절의 뼈대: 기준 → 설명 → 식 → 세부 → 표 → 함정 → 메모 → 연결 ── */
 .theory-section { padding-top: 26px; border-top: 1px solid var(--line); scroll-margin-top: 16px; }
 .theory-body > .theory-section:first-child { padding-top: 0; border-top: 0; }
+
+/* 문제은행의 '관련 이론 보기' 로 도착한 절(잠깐)과 그 문항의 근거 줄(계속) */
+.theory-section > h3 { border-radius: 6px; transition: background-color 0.8s ease, box-shadow 0.8s ease; }
+.theory-section.is-landed > h3 { background: #fef9c3; box-shadow: 0 0 0 6px #fef9c3; transition: none; }
+.is-marked { background: #fef08a; box-shadow: 0 0 0 4px #fef08a; border-radius: 4px; }
+tr.is-marked > td { background: #fef08a; }
 .theory-section > h3 {
   display: flex;
   align-items: baseline;

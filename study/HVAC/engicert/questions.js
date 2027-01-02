@@ -44,6 +44,14 @@ window.addHVACTheoryLinks = (rows) => {
   Object.assign(window.HVAC_THEORY_LINKS, rows);
 };
 
+// '관련 이론 보기' 로 갔을 때 그 절에서 강조할 문구. { 문항 ID: "문구" 또는 ["문구", …] }
+// 이론 노트가 ?mark= 로 받아, 문구가 들어 있는 줄(판별 기준·핵심·표 행·함정 …)을 모두 칠한다.
+// 문구가 그 절에 실제로 있는지는 scripts/validate_hvac_theory.mjs 가 확인한다.
+window.HVAC_THEORY_MARKS = {};
+window.addHVACTheoryMarks = (rows) => {
+  Object.assign(window.HVAC_THEORY_MARKS, rows);
+};
+
 // 지문 서식. 지문은 한 줄이 기본이고, 줄바꿈(\n) 뒤에 블록을 이어 붙일 수 있다.
 //   "> " 로 시작하는 줄 — 보기 박스(<보기>, ㉠~㉣ 진술 등). ">   (가) …" 처럼 > 뒤를 두 칸 이상
 //                         들여 쓰면 들여 쓴 하위 항목이 된다
@@ -127,6 +135,8 @@ window.addHVACExamQuestions = (exam, rows) => {
     if (theoryLink) {
       const [chapterId, number] = theoryLink.split("#");
       theoryUrl.hash = number ? `${chapterId}__${number}` : chapterId;
+      const marks = window.HVAC_THEORY_MARKS[id];
+      if (number && marks) [].concat(marks).forEach((mark) => theoryUrl.searchParams.append("mark", mark));
     }
 
     const authored = window.HVAC_EXPLANATIONS[id];
@@ -187,3 +197,68 @@ window.addHVACExamQuestions = (exam, rows) => {
   const src = hvacVersioned(filename, questionDataBase);
   document.write(`<script src="${src}"><\/script>`);
 });
+
+// 새 판 알림. 문제 데이터는 페이지를 열 때 한 번만 읽으므로, 며칠 열어 둔 탭은
+// 배포 뒤에도 예전 문제·해설을 보여 준다(실제로 고친 문항을 네 번 연달아 다시 받았다).
+// 탭으로 돌아올 때와 15분마다 이 페이지의 HTML 을 캐시 없이 다시 받아, 거기 적힌
+// questions.js?v= 가 지금 실행 중인 판과 다르면 새로고침을 권하는 띠를 띄운다.
+// 판 번호는 배포 때 어차피 올리는 ?v= 를 그대로 쓰므로 따로 관리할 파일이 없다.
+(() => {
+  if (!HVAC_DATA_VERSION || !window.fetch || location.protocol === "file:") return;
+  const INTERVAL = 15 * 60 * 1000;
+  let lastCheck = Date.now();
+  let shownFor = "";
+
+  const showBanner = (latest) => {
+    if (shownFor === latest || !document.body) return;
+    shownFor = latest;
+    document.getElementById("hvac-update-banner")?.remove();
+    const style = document.createElement("style");
+    style.textContent = `
+      #hvac-update-banner { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%);
+        z-index: 1000; display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+        width: min(600px, calc(100vw - 32px)); box-sizing: border-box; padding: 12px 16px; border-radius: 10px;
+        background: #1f2937; color: #f9fafb; font-size: 14px; line-height: 1.5;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25); }
+      #hvac-update-banner > div { flex: 1 1 240px; }
+      #hvac-update-banner small { display: block; color: #d1d5db; font-size: 12px; }
+      #hvac-update-banner button { border: 0; border-radius: 6px; padding: 6px 12px;
+        font: inherit; font-weight: 600; cursor: pointer; flex: none; white-space: nowrap; }
+      #hvac-update-banner .hvac-update-reload { background: #facc15; color: #1f2937; }
+      #hvac-update-banner .hvac-update-later { background: transparent; color: #d1d5db; }`;
+    const banner = document.createElement("div");
+    banner.id = "hvac-update-banner";
+    banner.setAttribute("role", "status");
+    banner.innerHTML = `
+      <div>새 판이 올라왔습니다. 새로고침하면 고친 문제·해설·이론이 보입니다.
+        <small>풀던 문제 세션은 새로고침하면 처음부터 다시 시작됩니다.</small></div>
+      <button type="button" class="hvac-update-reload">새로고침</button>
+      <button type="button" class="hvac-update-later">나중에</button>`;
+    banner.querySelector(".hvac-update-reload").addEventListener("click", () => location.reload());
+    banner.querySelector(".hvac-update-later").addEventListener("click", () => banner.remove());
+    banner.prepend(style);
+    document.body.append(banner);
+  };
+
+  const check = async () => {
+    lastCheck = Date.now();
+    try {
+      const page = new URL(location.href);
+      page.hash = "";
+      const html = await (await fetch(page.href, { cache: "no-store" })).text();
+      const latest = html.match(/questions\.js\?v=([^"'&\s>]+)/)?.[1];
+      if (latest && latest !== HVAC_DATA_VERSION) showBanner(latest);
+    } catch (error) {
+      // 오프라인이거나 잠깐 실패한 것이므로 다음 기회에 다시 본다.
+    }
+  };
+
+  const checkIfDue = () => {
+    if (document.visibilityState === "visible" && Date.now() - lastCheck > 60 * 1000) check();
+  };
+  document.addEventListener("visibilitychange", checkIfDue);
+  window.addEventListener("focus", checkIfDue);
+  // 뒤로 가기 캐시(bfcache)에서 되살아난 페이지는 스크립트를 다시 돌리지 않는다.
+  window.addEventListener("pageshow", (event) => { if (event.persisted) check(); });
+  setInterval(() => { if (document.visibilityState === "visible") check(); }, INTERVAL);
+})();
